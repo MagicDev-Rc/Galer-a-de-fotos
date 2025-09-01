@@ -1,0 +1,51 @@
+/*selector global o universal*/
+* {
+    /*border-box, le dice al navegador que tome en cuenta el borde o relleno de un 
+    elemento tanto en su ancho como alto*/
+    box-sizing: border-box; 
+}
+
+body {
+    margin: 0;  /*eliminamos el margen*/
+    font-family: sans-serif; /*establecemos la fuente o tipo de letra*/
+    background-color: #f5f6f7;  /*establecemos un color de fondo*/
+}
+
+.header {
+    text-align: center; /*centramos el titulo*/
+    text-transform: uppercase;  /*establecemos el titulo en mayuscula*/
+    padding: 32px;  /*le damos un padding(relleno) a todos los lados (al rededor del titulo)*/
+    background-color: #0f6e76;  /*establecemos fondo de color*/
+    color: #fff;    /*establecemos un color para las letras del titulo*/
+    border-bottom: 4px solid #fdb347;   /*establecemos un borde inferior*/
+}
+
+/*hacemos que nuestro contenedor div (clase "gallery") sea un contenedor flexible*/
+.gallery {
+    display: flex;
+    flex-direction: row; /*valor por defecto. Los elementos se situan horizontal de izquierda a derecha*/
+    flex-wrap: wrap; /*los elementos se coloquen el la siguiente fila cuando se quedan sin espacio*/
+    justify-content: center; /*alineación de los elementos*/
+    align-items: center; /*centramos las imagenes*/
+    padding: 20px 10px; /*espacio entre el contenido del elemento y su borde*/
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 16px;  /*establecemos un espacio entre las imagenes tanto en filas como columnas*/
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 350px;
+    height: 300px;
+    object-fit: cover;  /*comportamiento de las imagenes*/
+    border-radius: 10px;
+    border: 3px solid rgb(34, 33, 33);
+}
+
+/*se agrega un "after" para hacer que el ultimo elemento es decir la ultima imagen
+se coloque mas a la izquierda y este alineado con las otras imagenes de forman la 
+primera columna*/
+.gallery::after {
+    content: "";
+    width: 350px;
+}
